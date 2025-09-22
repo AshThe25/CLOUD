@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - College Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>College Portal</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/login" class="nav-link active">Login</a>
+                <a href="/student-register" class="nav-link">Register</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="login-main">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1>Welcome Back</h1>
+                    <p>Please select your role and sign in to your account</p>
+                </div>
+
+                <div class="role-selection">
+                    <div class="role-option" data-role="student">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>Student</h3>
+                        <p>Access your academic records, attendance, and assignments</p>
+                    </div>
+                    <div class="role-option" data-role="faculty">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Faculty</h3>
+                        <p>Manage student records, attendance, and academic progress</p>
+                    </div>
+                    <div class="role-option" data-role="dean">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Dean/HOD</h3>
+                        <p>Administrative access and exam venue management</p>
+                    </div>
+                </div>
+
+                <form id="loginForm" class="login-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <input type="hidden" id="selectedRole" name="role">
+                    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                </form>
+
+                <div class="demo-credentials">
+                    <h4>Demo Credentials:</h4>
+                    <div class="credential-item">
+                        <strong>Aishwarya Tripathi (Student):</strong> username: aishwarya, password: password123
+                    </div>
+                    <div class="credential-item">
+                        <strong>John Doe (Student):</strong> username: student1, password: password123
+                    </div>
+                    <div class="credential-item">
+                        <strong>Faculty:</strong> username: faculty1, password: password123
+                    </div>
+                    <div class="credential-item">
+                        <strong>Dean/HOD:</strong> username: dean1, password: password123
+                    </div>
+                </div>
+
+                <div class="login-footer">
+                    <p>New student? <a href="/student-register" class="login-link">Register here</a></p>
+                    <a href="/" class="back-link">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/login.js"></script>
+</body>
+</html>

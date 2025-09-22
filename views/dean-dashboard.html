@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dean/HOD Dashboard - College Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>College Portal</span>
+            </div>
+            <div class="nav-menu">
+                <span class="user-info" id="userInfo">Welcome, Dean/HOD</span>
+                <button class="btn btn-outline" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-main">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>Dean/HOD Dashboard</h1>
+                <p>Administrative access and comprehensive academic management</p>
+            </div>
+
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="student-management">Student Management</button>
+                <button class="tab-btn" data-tab="exam-venues">Exam Venues</button>
+                <button class="tab-btn" data-tab="attendance">All Attendance</button>
+                <button class="tab-btn" data-tab="marks">All Marks</button>
+                <button class="tab-btn" data-tab="reports">Reports</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Student Management Tab -->
+                <div id="student-management" class="tab-panel active">
+                    <div class="panel-header">
+                        <h2>Student Management</h2>
+                        <div class="panel-actions">
+                            <button class="btn btn-primary" onclick="refreshStudentRequests()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                            <a href="/student-register" class="btn btn-secondary">
+                                <i class="fas fa-user-plus"></i> Register New Student
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Student Registration Requests -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-clock"></i> Pending Student Registrations</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Student ID</th>
+                                        <th>Department</th>
+                                        <th>Phone</th>
+                                        <th>Hometown</th>
+                                        <th>Class 12%</th>
+                                        <th>Class 10%</th>
+                                        <th>JEE%</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentRequestsTableBody">
+                                    <tr>
+                                        <td colspan="9" class="loading">Loading registration requests...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Active Students -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-users"></i> Active Students</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Student ID</th>
+                                        <th>Department</th>
+                                        <th>Phone</th>
+                                        <th>Hometown</th>
+                                        <th>Hostel</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activeStudentsTableBody">
+                                    <tr>
+                                        <td colspan="7" class="loading">Loading active students...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Venues Management Tab -->
+                <div id="exam-venues" class="tab-panel">
+                    <div class="panel-header">
+                        <h2>Exam Venue Management</h2>
+                        <button class="btn btn-primary" onclick="showVenueForm()">
+                            <i class="fas fa-plus"></i> Create Venue
+                        </button>
+                    </div>
+                    
+                    <!-- Venue Creation Form -->
+                    <div id="venueForm" class="form-container" style="display: none;">
+                        <form id="venueCreationForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="venueSubject">Subject</label>
+                                    <select id="venueSubject" required>
+                                        <option value="">Select Subject</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="English">English</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="venueDate">Exam Date</label>
+                                    <input type="date" id="venueDate" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="venueLocation">Venue</label>
+                                    <input type="text" id="venueLocation" placeholder="e.g., Room 101, Main Hall" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="venueTime">Time</label>
+                                    <input type="time" id="venueTime" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Create Venue</button>
+                                <button type="button" class="btn btn-secondary" onclick="hideVenueForm()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Venues List -->
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Exam Date</th>
+                                    <th>Venue</th>
+                                    <th>Time</th>
+                                    <th>Created By</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="venuesTableBody">
+                                <tr>
+                                    <td colspan="6" class="loading">Loading venues...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- All Attendance Tab -->
+                <div id="attendance" class="tab-panel">
+                    <div class="panel-header">
+                        <h2>All Student Attendance</h2>
+                        <button class="btn btn-primary" onclick="refreshAllAttendance()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Student ID</th>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Marked By</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allAttendanceTableBody">
+                                <tr>
+                                    <td colspan="6" class="loading">Loading attendance records...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- All Marks Tab -->
+                <div id="marks" class="tab-panel">
+                    <div class="panel-header">
+                        <h2>All Student Marks</h2>
+                        <button class="btn btn-primary" onclick="refreshAllMarks()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Student ID</th>
+                                    <th>Subject</th>
+                                    <th>Exam Type</th>
+                                    <th>Marks Obtained</th>
+                                    <th>Total Marks</th>
+                                    <th>Grade</th>
+                                    <th>Updated By</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allMarksTableBody">
+                                <tr>
+                                    <td colspan="8" class="loading">Loading marks...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reports" class="tab-panel">
+                    <div class="panel-header">
+                        <h2>Academic Reports</h2>
+                    </div>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Attendance Summary</h3>
+                            <p>View overall attendance statistics and trends</p>
+                            <button class="btn btn-primary" onclick="generateAttendanceReport()">Generate Report</button>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3>Academic Performance</h3>
+                            <p>Analyze student performance across subjects</p>
+                            <button class="btn btn-primary" onclick="generatePerformanceReport()">Generate Report</button>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>Exam Schedule</h3>
+                            <p>View and manage upcoming examinations</p>
+                            <button class="btn btn-primary" onclick="generateExamReport()">Generate Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/dean-dashboard.js"></script>
+</body>
+</html>
